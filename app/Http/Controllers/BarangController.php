@@ -10,11 +10,23 @@ use Illuminate\View\View;
 
 class BarangController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
-        $barangs = Barang::latest()->paginate(10);
+        $search = $request->string('search')->toString();
 
-        return view('barangs.index', compact('barangs'));
+        $barangs = Barang::query()
+            ->when($search, function ($query) use ($search) {
+                $query->where(function ($query) use ($search) {
+                    $query->where('kode_barang', 'like', "%{$search}%")
+                        ->orWhere('nama_barang', 'like', "%{$search}%")
+                        ->orWhere('kategori', 'like', "%{$search}%");
+                });
+            })
+            ->latest()
+            ->paginate(10)
+            ->withQueryString();
+
+        return view('barangs.index', compact('barangs', 'search'));
     }
 
     public function create(): View

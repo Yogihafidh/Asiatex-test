@@ -1,54 +1,94 @@
 # Aplikasi CRUD Penjualan Barang
 
-Aplikasi web sederhana untuk technical test posisi IT Programmer. Aplikasi dibuat menggunakan Laravel, RDBMS, Eloquent relationship, autentikasi user, dan CRUD untuk Master Barang serta Transaksi Penjualan.
+Aplikasi web sederhana untuk technical test posisi **IT Programmer**. Aplikasi ini dibuat menggunakan **Laravel**, **RDBMS**, **Eloquent Relationship**, autentikasi user, serta fitur CRUD untuk **Master Barang** dan **Transaksi Penjualan**.
 
 ## Fitur Aplikasi
 
-- Login menggunakan email/username dan password.
-- Logout dan proteksi halaman menggunakan middleware `auth`.
-- Dashboard ringkasan total barang, total transaksi, dan total penjualan.
-- CRUD Master Barang.
-- CRUD Transaksi Penjualan.
-- Relasi `Barang hasMany Transaksi` dan `Transaksi belongsTo Barang`.
-- Harga satuan transaksi otomatis mengambil harga dari Master Barang.
-- Total harga transaksi otomatis dihitung dari `jumlah * harga_satuan`.
-- Validasi request untuk data barang dan transaksi.
-- Seeder user default dan contoh data Master Barang.
-- UI Blade sederhana dengan Bootstrap.
+* Login menggunakan email/username dan password.
+* Logout dan proteksi halaman menggunakan middleware `auth`.
+* Dashboard ringkasan total barang, total transaksi, dan total penjualan.
+* CRUD Master Barang.
+* CRUD Transaksi Penjualan.
+* Relasi `Barang hasMany Transaksi` dan `Transaksi belongsTo Barang`.
+* Harga satuan transaksi otomatis mengambil harga dari Master Barang.
+* Total harga transaksi otomatis dihitung dari `jumlah * harga_satuan`.
+* Validasi request untuk data barang dan transaksi.
+* Seeder user default dan contoh data Master Barang.
+* UI Blade mobile-first menggunakan Tailwind CSS CDN.
 
 ## Teknologi
 
-- Laravel 13
-- PHP 8.3+
-- SQLite default dari `.env.example` atau database RDBMS lain yang didukung Laravel
-- Blade Template
-- Bootstrap 5
-- Eloquent ORM
+* Laravel
+* PHP 8.3+
+* SQLite
+* Blade Template
+* Tailwind CSS CDN
+* Material Symbols
+* Eloquent ORM
 
-## Instalasi
+## Requirement
+
+Pastikan sudah terinstall:
+
+* PHP 8.3 atau lebih baru
+* Composer
+
+Untuk pengguna Windows, disarankan menggunakan Laragon agar PHP dan Composer mudah dikonfigurasi.
+
+## Instalasi Project
+
+Masuk ke folder project:
+
+```bash
+cd nama-folder-project
+```
+
+Install dependency Laravel:
 
 ```bash
 composer install
+```
+
+Salin file environment:
+
+```bash
+copy .env.example .env
+```
+
+Untuk Git Bash / Linux / macOS, gunakan:
+
+```bash
 cp .env.example .env
+```
+
+Generate application key:
+
+```bash
 php artisan key:generate
 ```
 
-Jika menggunakan SQLite:
+## Setup Database
 
-```bash
-touch database/database.sqlite
+Project ini menggunakan SQLite secara default.
+
+Pastikan konfigurasi `.env` seperti berikut:
+
+```env
+DB_CONNECTION=sqlite
 ```
 
-Di Windows PowerShell, gunakan:
+Buat file database SQLite.
+
+Untuk Windows PowerShell:
 
 ```powershell
 New-Item -ItemType File -Force database/database.sqlite
 ```
 
-Pastikan konfigurasi `.env` sesuai database yang digunakan. Default project ini memakai:
+Untuk Git Bash / Linux / macOS:
 
-```env
-DB_CONNECTION=sqlite
+```bash
+touch database/database.sqlite
 ```
 
 ## Migration dan Seeder
@@ -59,7 +99,7 @@ Jalankan migration dan seeder:
 php artisan migrate --seed
 ```
 
-Jika ingin reset database:
+Jika ingin reset database dari awal:
 
 ```bash
 php artisan migrate:fresh --seed
@@ -67,11 +107,13 @@ php artisan migrate:fresh --seed
 
 ## Menjalankan Aplikasi
 
+Jalankan server Laravel:
+
 ```bash
 php artisan serve
 ```
 
-Buka aplikasi melalui:
+Buka aplikasi melalui browser:
 
 ```text
 http://127.0.0.1:8000
@@ -79,27 +121,43 @@ http://127.0.0.1:8000
 
 ## Akun Login Default
 
-- Email: `admin@example.com`
-- Username: `admin`
-- Password: `password`
+Gunakan salah satu data berikut untuk login:
 
-## Cara Menggunakan
+```text
+Email    : admin@example.com
+Username : admin
+Password : password
+```
 
-1. Buka halaman aplikasi dan login menggunakan akun default.
-2. Masuk ke menu Dashboard untuk melihat ringkasan data.
-3. Masuk ke menu Master Barang untuk tambah, lihat, edit, dan hapus data barang.
-4. Masuk ke menu Transaksi Penjualan untuk tambah, lihat, edit, dan hapus transaksi.
-5. Saat memilih barang pada transaksi, harga satuan ditampilkan otomatis dari Master Barang.
-6. Saat transaksi disimpan, sistem menghitung `total_harga` secara otomatis.
-7. Gunakan tombol Logout pada navbar untuk keluar dari aplikasi.
+## Cara Menggunakan Aplikasi
 
-## Struktur Utama
+1. Buka aplikasi melalui `http://127.0.0.1:8000`.
+2. Login menggunakan akun default.
+3. Masuk ke menu **Dashboard** untuk melihat ringkasan data.
+4. Masuk ke menu **Master Barang** untuk menambah, melihat, mengubah, dan menghapus data barang.
+5. Masuk ke menu **Transaksi Penjualan** untuk menambah, melihat, mengubah, dan menghapus transaksi.
+6. Saat membuat transaksi, pilih barang dari data Master Barang.
+7. Harga satuan akan otomatis mengikuti harga barang yang dipilih.
+8. Total harga akan otomatis dihitung dari `jumlah * harga_satuan`.
+9. Gunakan tombol **Logout** untuk keluar dari aplikasi.
 
-- `app/Models/Barang.php` — model Master Barang dan relasi transaksi.
-- `app/Models/Transaksi.php` — model Transaksi Penjualan dan relasi barang.
-- `app/Http/Controllers/Auth/LoginController.php` — login dan logout.
-- `app/Http/Controllers/BarangController.php` — CRUD Master Barang.
-- `app/Http/Controllers/TransaksiController.php` — CRUD Transaksi Penjualan.
-- `database/migrations` — migration tabel user, barang, dan transaksi.
-- `database/seeders/DatabaseSeeder.php` — user default dan data barang contoh.
-- `resources/views` — Blade template aplikasi.
+## Struktur Utama Project
+
+* `app/Models/Barang.php` — model Master Barang dan relasi transaksi.
+* `app/Models/Transaksi.php` — model Transaksi Penjualan dan relasi barang.
+* `app/Http/Controllers/Auth/LoginController.php` — login dan logout.
+* `app/Http/Controllers/BarangController.php` — CRUD Master Barang.
+* `app/Http/Controllers/TransaksiController.php` — CRUD Transaksi Penjualan.
+* `database/migrations` — migration tabel user, barang, dan transaksi.
+* `database/seeders/DatabaseSeeder.php` — user default dan data barang contoh.
+* `resources/views` — Blade template aplikasi.
+
+## Catatan
+
+Jika perintah `php` atau `composer` tidak dikenali, pastikan PHP dan Composer sudah masuk ke PATH. Pada Laragon, buka:
+
+```text
+Menu → Tools → Path → Add Laragon to PATH
+```
+
+Setelah itu tutup terminal, buka kembali terminal, lalu jalankan ulang perintah instalasi.
