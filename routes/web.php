@@ -22,7 +22,12 @@ Route::middleware('auth')->group(function () {
         ]);
     })->name('dashboard');
 
-    Route::resource('/master-barang', BarangController::class)->names('barangs');
-    Route::resource('/transaksi-penjualan', TransaksiController::class)->names('transaksis');
+    Route::resource('/master-barang', BarangController::class)
+        ->parameters(['master-barang' => 'barang'])
+        ->names('barangs');
+
+    Route::resource('/transaksi-penjualan', TransaksiController::class)
+        ->parameters(['transaksi-penjualan' => 'transaksi'])
+        ->names('transaksis');
     Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 });
